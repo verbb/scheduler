@@ -4,9 +4,7 @@ Create a scheduled job with the payload your task needs and a date when it shoul
 
 ## Features
 
-- Associate application work with the date and time it should run.
 - Execute due work through Craft's established background-processing system.
-- Create scheduled jobs from project modules and plugins.
+- Schedule any job class with its payload and run date from your modules and plugins.
 - Power project-owned notification and follow-up workflows.
-- Schedule the job class and payload the project requires.
 - Control the mechanism that finds and releases due work.

@@ -7,24 +7,26 @@ Create a scheduled job with the payload your task needs and a date when it shoul
 
 ## Features
 
-- Associate application work with the date and time it should run.
 - Execute due work through Craft's established background-processing system.
-- Create scheduled jobs from project modules and plugins.
+- Schedule any job class with its payload and run date from your modules and plugins.
 - Power project-owned notification and follow-up workflows.
-- Schedule the job class and payload the project requires.
 - Control the mechanism that finds and releases due work.
 
 ## Documentation
+
 Visit the [Scheduler Plugin page](https://verbb.io/craft-plugins/scheduler) for all documentation, guides, pricing and developer resources.
 
 ## Credit & Thanks
+
 Originally created by the team at [Supercool Ltd](http://www.supercooldesign.co.uk/).
 
 ## Support
-Get in touch with us via the [Scheduler Support page](https://verbb.io/craft-plugins/scheduler/support) or by [creating a Github issue](https://github.com/verbb/scheduler/issues)
+
+Get in touch with us via the [Scheduler Support page](https://verbb.io/craft-plugins/scheduler/support) or by [creating a GitHub issue](https://github.com/verbb/scheduler/issues).
 
 ## Sponsor
-Scheduler is licensed under the MIT license, meaning it will always be free and open source - we love free stuff! If you'd like to show your support to the plugin regardless, [Sponsor](https://github.com/sponsors/verbb) development.
+
+Scheduler is licensed under the MIT license, so it will always be free and open source. If you'd like to support it anyway, you can [sponsor its development](https://github.com/sponsors/verbb).
 
 <h2></h2>
 
