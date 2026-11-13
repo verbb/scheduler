@@ -23,7 +23,3 @@ All other settings keep their defaults. Add any further settings you want to cha
 
 Enables the Re-save Element Job to be scheduled every time an element is saved.
 :::
-
-
-## Control Panel
-You can also manage configuration settings through the Control Panel by visiting Settings → Scheduler.
