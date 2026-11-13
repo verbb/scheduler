@@ -12,40 +12,14 @@ What that command does is check if there are any Jobs to run and then runs them 
 After the scheduled time, run the command manually once if necessary and inspect its output. Confirm that the intended entry was re-saved. If nothing runs, check the server's time zone, the scheduled date and whether the recurring command uses the correct project path and PHP runtime.
 
 ## Anatomy of a Job
-A Job is a bit like a simple version of a Task with a date. It is essentially a class that must extend the `BaseSchedulerJob` and then would typically do something in its `run()` method. Take a look at the built in `SchedulerReSaveElementJob` Job if you want to create your own.
-
-## Scheduler Job Model
-
-## Properties
-Scheduler Job model objects have the following properties:
-
-### `id`
-The Job’s ID.
-
-### `type`
-The name of Job’s class, e.g. `SchedulerReSaveElementJob`.
-
-### `date`
-A `DateTime` object of the date the Job should be run on.
-
-### `context`
-The context the job was created from e.g. 'field' or 'programmatic'
-
-### `settings`
-An array of settings that can be used by the Job’s class.
-
-## Methods
-Scheduler Job model objects have the following methods:
-
-### `getJobType()`
-Returns the Job type this Job is using, which will be the class initialized and prepped with a Job model or `false` if it couldn’t be loaded for whatever reason.
+A Job is a bit like a simple version of a Task with a date. Each job has a job type, which is a class that extends `BaseSchedulerJob` and does its work in its `run()` method. See [Custom Job Types](../developers/custom-job-types.md) to create your own, and [Job](../reference/job.md) for the properties of a scheduled job.
 
 
 ## Scheduling Jobs
 You can schedule a Job one of two ways - in PHP via the internal API or via the field type. The following service method is available to do just that:
 
 ### `Scheduler::$plugin->jobs->addJob($type, $date, $context = 'global', $settings = [])`
-This method takes the job details, makes a model and passes it on to be saved unless there is a job with the same type, context and settings, in which case it just updates that jobs’ date. The parameters map to the properties of the Job model, the only difference being that `$date` can take a string as well as a `DateTime` object.
+This method takes the job details, makes a model and passes it on to be saved unless there is a job with the same type, context and settings, in which case it just updates that jobs’ date. The parameters map to the properties of the [Job](../reference/job.md) model, and `$date` must be a `DateTime` object.
 
 
 ## Built-in Jobs
@@ -62,19 +36,4 @@ When the element implements Craft’s nested-element interface and has an owner,
 The field type allows users to select a date on which a Job should run, you set the Job type in the settings of the field. It can be used anywhere a normal field can and simply saves a `DateTime` object as its value - so you can even use it when fetching elements.
 
 ## Custom Job
-Use the following event you can add your custom Job types to be accessed from the field type. It should return an array in the following format:
-
-```php
-use Craft;
-use yii\base\Event;
-
-use verbb\scheduler\services\Jobs as SchedulerJobs;
-use verbb\scheduler\events\RegisterSchedulerJobTypesEvent;
-
-Event::on(SchedulerJobs::class, SchedulerJobs::EVENT_REGISTER_SCHEDULER_JOB_TYPES, function (RegisterSchedulerJobTypesEvent $event) {
-    $event->types[] = [
-        'label' => 'Custom job title',
-        'value' => CustomSchedulerJob::class,
-    ];
-});
-```
+You can add your own job types to the Scheduler field's **Job Type** setting. See [Custom Job Types](../developers/custom-job-types.md).

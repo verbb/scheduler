@@ -14,5 +14,21 @@
         "children": [
             "feature-tour/usage"
         ]
+    },
+    {
+        "title": "Developers",
+        "collapsable": false,
+        "children": [
+            "developers/events",
+            "developers/custom-job-types",
+            "developers/console-commands"
+        ]
+    },
+    {
+        "title": "Reference",
+        "collapsable": false,
+        "children": [
+            "reference/job"
+        ]
     }
 ]
