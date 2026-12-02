@@ -1,6 +1,6 @@
 {
     "name": "verbb/scheduler",
-    "description": "A Craft CMS plugin for scheduling jobs to run through the queue.",
+    "description": "A Craft CMS plugin for scheduling jobs to run on a given date.",
     "type": "craft-plugin",
     "version": "4.0.5",
     "keywords": [

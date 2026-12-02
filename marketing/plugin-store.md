@@ -1,10 +1,11 @@
-Scheduler gives Craft projects a straightforward way to run application jobs at a chosen date and time. Schedule work from project code and let Craft's queue handle the execution.
+Scheduler runs jobs at a chosen date and time. Schedule work from project code or a field on an element, and a console command run by cron carries it out once its date arrives.
 
-Create a scheduled job with the payload your task needs and a date when it should become eligible. Scheduler checks for due work and hands it to Craft's queue rather than holding a web request open.
+Each scheduled job stores its job type, settings and the date it becomes due. The `scheduler/command/run` command checks for due jobs every time cron runs it, runs up to 100 of them, deletes each job that succeeds and leaves a failed job in place to try again on the next run.
 
 ## Features
 
-- Execute due work through Craft's established background-processing system.
-- Schedule any job class with its payload and run date from your modules and plugins.
-- Power project-owned notification and follow-up workflows.
-- Control the mechanism that finds and releases due work.
+- Schedule a job from your modules and plugins with a job type class, its settings and a run date.
+- Add your own job types by extending `BaseSchedulerJob` and registering them for the Scheduler field.
+- Let editors pick the run date in a Scheduler field on any element, with the job type set in the field settings.
+- Re-save entries and other elements automatically when a future post date or expiry date arrives.
+- Import Scheduler field dates with Feed Me.

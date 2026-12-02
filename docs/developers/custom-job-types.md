@@ -56,7 +56,7 @@ Each item needs a `label`, shown in the **Job Type** setting of the Scheduler fi
 
 ## Schedule a Job From PHP
 
-Registering a job type makes it available to the Scheduler field. You can also schedule a job directly, with any job type class, using the jobs service.
+Registering a job type makes it available to the Scheduler field. You can also schedule a job directly from PHP using the jobs service. `addJob()` accepts any class that extends `BaseSchedulerJob`, whether or not it's registered, and throws an exception for any other class.
 
 ```php
 use DateTime;
