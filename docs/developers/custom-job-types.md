@@ -20,7 +20,7 @@ class DisableElementJob extends BaseSchedulerJob
     public function run(): bool
     {
         $elementId = $this->model->settings['elementId'] ?? null;
-        $element = $elementId ? Craft::$app->getElements()->getElementById((int)$elementId) : null;
+        $element = $elementId ? Craft::$app->getElements()->getElementById((int)$elementId, null, '*') : null;
 
         // The element no longer exists, so there's nothing left to do
         if (!$element) {
@@ -33,6 +33,8 @@ class DisableElementJob extends BaseSchedulerJob
     }
 }
 ```
+
+Jobs run from the console, where Craft looks elements up in the primary site unless you say otherwise. Passing `'*'` as the third argument of `getElementById()` finds the element in any site, so the job also works for an entry in a section that's only enabled for a secondary site.
 
 ## Register the Job Type
 
