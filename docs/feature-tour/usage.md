@@ -27,7 +27,7 @@ There is currently one built-in Job the sole purpose of which is to re-save an e
 
 When the `enableReSaveElementOnElementSave` config variable is set to `true` then every time an element is saved a Job will get scheduled to re-save that element if it has a `postDate` or `expiryDate` property that is set to the future.
 
-When used in the field type the date will be set from whatever is entered into the field.
+When used in the field type the date will be set from whatever is entered into the field. Clearing the date and saving the element cancels the job, and so does changing it to a date that has already passed.
 
 When the element implements Craft’s nested-element interface and has an owner, the built-in job also re-saves that owner after saving the nested element.
 

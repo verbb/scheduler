@@ -2,10 +2,13 @@
 namespace verbb\scheduler\fields;
 
 use verbb\scheduler\Scheduler;
+use verbb\scheduler\records\Job as JobRecord;
 
 use Craft;
 use craft\base\ElementInterface;
 use craft\fields\Date;
+use craft\helpers\DateTimeHelper;
+use craft\helpers\Json;
 
 class ScheduleJob extends Date
 {
@@ -73,9 +76,67 @@ class ScheduleJob extends Date
         }
     }
 
+    public function afterElementPropagate(ElementInterface $element, bool $isNew): void
+    {
+        // Wait until every field and site has been saved, as they can all share the same job
+        if (!$isNew) {
+            $this->_deleteOutdatedJob($element);
+        }
+
+        parent::afterElementPropagate($element, $isNew);
+    }
+
 
     // Private Methods
     // =========================================================================
+
+    /**
+     * Removes the element's job when its date has been cleared, or changed to a past date that can't be scheduled.
+     */
+    private function _deleteOutdatedJob(ElementInterface $element): void
+    {
+        $job = JobRecord::find()->where([
+            'type' => $this->type,
+            'context' => 'field',
+            'settings' => Json::encode(['elementId' => $element->id]),
+        ])->one();
+
+        if (!$job) {
+            return;
+        }
+
+        $jobTimestamp = DateTimeHelper::toDateTime($job->date)->getTimestamp();
+        $siteElements = [$element];
+
+        if ($element::isLocalized() && Craft::$app->getIsMultiSite()) {
+            $otherSiteElements = $element::find()
+                ->id($element->id)
+                ->siteId(['not', $element->siteId])
+                ->status(null)
+                ->drafts(null)
+                ->provisionalDrafts(null)
+                ->revisions(null)
+                ->all();
+
+            array_push($siteElements, ...$otherSiteElements);
+        }
+
+        // Keep the job while any field of this type still has its date, in any site. That includes a date that has
+        // passed, as the job may still be waiting for the next run.
+        foreach ($siteElements as $siteElement) {
+            foreach ($siteElement->getFieldLayout()?->getCustomFields() ?? [] as $field) {
+                if (!$field instanceof self || $field->type !== $this->type) {
+                    continue;
+                }
+
+                if ($siteElement->getFieldValue($field->handle)?->getTimestamp() === $jobTimestamp) {
+                    return;
+                }
+            }
+        }
+
+        Scheduler::$plugin->getJobs()->deleteJobById($job->id);
+    }
 
     private function _getTypeOptions(): array
     {
