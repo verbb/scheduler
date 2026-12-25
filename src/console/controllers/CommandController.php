@@ -13,6 +13,7 @@ use yii\console\ExitCode;
 
 use DateTime;
 use ReflectionMethod;
+use Throwable;
 
 class CommandController extends Controller
 {
@@ -78,13 +79,25 @@ class CommandController extends Controller
         if ($jobs) {
             echo $sep;
 
+            $exitCode = ExitCode::OK;
+
             foreach ($jobs as $job) {
                 // Get the job type
                 $jobType = $job->getJobType();
 
                 // Run it
                 echo "Running job #{$job->id} ...".PHP_EOL;
-                $result = $jobType?->run() ?? false;
+
+                try {
+                    $result = $jobType?->run() ?? false;
+                } catch (Throwable $e) {
+                    // Keep going, so one broken job doesn't stop the others, but still end with an error code
+                    $result = false;
+                    $exitCode = ExitCode::UNSPECIFIED_ERROR;
+
+                    Craft::error('Job #' . $job->id . ' threw an exception: ' . $e, __METHOD__);
+                    $this->stderr("Job #{$job->id} threw an exception: {$e->getMessage()}" . PHP_EOL);
+                }
 
                 // If the job ran ok, then delete it
                 if ($result) {
@@ -98,7 +111,9 @@ class CommandController extends Controller
                 echo $sep;
             }
 
-            return $this->_end('Schedule complete.');
+            $this->_end('Schedule complete.');
+
+            return $exitCode;
         } else {
             return $this->_end();
         }
