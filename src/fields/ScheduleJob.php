@@ -8,6 +8,7 @@ use Craft;
 use craft\base\ElementInterface;
 use craft\fields\Date;
 use craft\helpers\DateTimeHelper;
+use craft\helpers\ElementHelper;
 use craft\helpers\Json;
 
 class ScheduleJob extends Date
@@ -65,6 +66,11 @@ class ScheduleJob extends Date
 
     public function afterElementSave(ElementInterface $element, bool $isNew): void
     {
+        // The element itself already has the job, so its revisions don't need their own
+        if (ElementHelper::isRevision($element)) {
+            return;
+        }
+
         $date = $element->{$this->handle};
 
         $jobType = $this->type;
