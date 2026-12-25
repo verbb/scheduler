@@ -60,12 +60,14 @@ class CommandController extends Controller
             // to true - it will be busted if a job is ever saved
             if (!$nextJobDate) {
                 Craft::$app->getCache()->set('scheduler_nextjobdate', 'nodate');
+
                 return $this->_end();
             }
 
             // If the next job date is in the future, then set the cache and end
             if ($nextJobDate->getTimestamp() > DateTimeHelper::currentTimeStamp()) {
                 Craft::$app->getCache()->set('scheduler_nextjobdate', $nextJobDate);
+
                 return $this->_end("The next job is at " . $nextJobDate->format('c'));
             }
         }
@@ -82,7 +84,7 @@ class CommandController extends Controller
 
                 // Run it
                 echo "Running job #{$job->id} ...".PHP_EOL;
-                $result = $jobType->run();
+                $result = $jobType?->run() ?? false;
 
                 // If the job ran ok, then delete it
                 if ($result) {

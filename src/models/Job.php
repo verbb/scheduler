@@ -5,7 +5,10 @@ use verbb\scheduler\jobs\BaseSchedulerJob;
 
 use Craft;
 use craft\base\Model;
+use craft\errors\MissingComponentException;
 use craft\helpers\Component as ComponentHelper;
+
+use yii\base\InvalidConfigException;
 
 use DateTime;
 
@@ -34,7 +37,14 @@ class Job extends Model
     public function getJobType(): ?BaseSchedulerJob
     {
         if (!isset($this->_jobType)) {
-            $component = ComponentHelper::createComponent($this->type, BaseSchedulerJob::class);
+            $component = null;
+
+            try {
+                $component = ComponentHelper::createComponent($this->type, BaseSchedulerJob::class);
+            } catch (MissingComponentException|InvalidConfigException $e) {
+                // The class can be removed or changed after the job was scheduled, and one bad job shouldn't stop the others
+                Craft::error('Unable to load the job type for job #' . $this->id . ': ' . $e->getMessage(), __METHOD__);
+            }
 
             if ($component) {
                 $component->model = $this;
