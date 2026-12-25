@@ -20,8 +20,9 @@ class SchedulerReSaveElementJob extends BaseSchedulerJob
         $elementId = $job->settings['elementId'];
 
         try {
-            // Get the element model
-            $element = Craft::$app->getElements()->getElementById((int)$elementId);
+            // Get the element model. Prefer the current site, but the element might only exist on other sites
+            $element = Craft::$app->getElements()->getElementById((int)$elementId)
+                ?? Craft::$app->getElements()->getElementById((int)$elementId, null, '*');
 
             // Check there was one - if not then do nothing and return true, so it is removed from the queue
             if (!$element) {
