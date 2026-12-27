@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.0.6 - 2026-12-28
 
 ### Fixed
 - Fixed `scheduler/command/run` stopping before running the remaining jobs when a job's type can't be loaded, such as when the plugin that provided it has been removed.
